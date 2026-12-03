@@ -4,14 +4,17 @@
 #include <algorithm>
 #include <array>
 #include <cassert>
+#include <charconv>
 #include <cstdint>
 #include <iostream>
 #include <fstream>
 #include <optional>
 #include <source_location>
+#include <span>
 #include <sstream>
 #include <string>
 #include <string_view>
+#include <ranges>
 #include <type_traits>
 #include <vector>
 
@@ -175,16 +178,30 @@ namespace aoc {
     return ss.str();
   }
 
-  template <int N = 10>
-  std::optional<U64> to_u64(const std::string_view str) {
-    try {
-      return std::optional<U64>{ std::stoul(str.data(), nullptr, N) };
-    } catch (const std::invalid_argument &e) {
-      std::cerr << "Failed to convert " << quote(str) << " due to invalid_argument error: " << e.what() << std::endl;
-    } catch (const std::out_of_range &e) {
-      std::cerr << "Failed to convert " << quote(str) << " due to out_of_range error: " << e.what() << std::endl;
+  template <U8 N = 10>
+  U64 to_u64(const std::string_view view) {
+    // Supported: binary || octal     decimal    hexadecimal
+    static_assert(N == 2 || N == 8 || N == 10 || N == 16, "Unsupported base");
+
+    U64 value{};
+
+    const auto begin_ptr = view.data();
+    const auto end_ptr = view.data() + view.size();
+    const auto [ptr, ec] = std::from_chars(begin_ptr, end_ptr, value, N);
+
+    if (ec == std::errc::invalid_argument) {
+      throw std::runtime_error(std::format("Invalid input '{}' encountered", view));
+    } else if (ec == std::errc::result_out_of_range) {
+      throw std::runtime_error(std::format("Out of range input '{}' encountered", view));
+    } else if (ptr != end_ptr) {
+      throw std::runtime_error(
+          std::format("Cannot parse value '{}' full. Parsed '{}' with remainder '{}'",
+            view,
+            value,
+            std::string_view(ptr, view.data() + view.size())));
     }
-    return std::nullopt;
+
+    return value;
   }
 
   std::vector<char> getSingleLineInput(const std::string_view filename) {
