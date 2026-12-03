@@ -203,7 +203,7 @@ namespace aoc {
           std::format("Cannot parse value '{}' full. Parsed '{}' with remainder '{}'",
             view,
             value,
-            std::string_view(ptr, view.data() + view.size())));
+            std::string_view(ptr, end_ptr)));
     }
 
     return value;
