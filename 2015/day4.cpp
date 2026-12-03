@@ -51,6 +51,7 @@ void compute_md5_suffix(const std::string_view key, const U8 prefix_zeroes) {
   U64 i = -1; // underflowing so first iteration uses suffix i==0
   while (md5_str.substr(0, prefix_zeroes) != prefix) {
     oss.str("");
+    oss.clear();
     oss << key << ++i;
     md5_str = toMd5(oss.str(), context);
   }

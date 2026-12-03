@@ -4,8 +4,8 @@
 CXX=clang++
 STD=-std=c++23
 CUSTOM_LIBS=../libs
-AOC_LIB=libaocutil.so
 INCS=-I../
+AOC_LIB=libaocutil.so
 LINKER_FLAGS=-L$(CUSTOM_LIBS) -laocutil
 
 ## Detect the OS if not windows
