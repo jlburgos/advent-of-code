@@ -5,8 +5,7 @@ CXX=clang++
 STD=-std=c++23
 CUSTOM_LIBS=../libs
 INCS=-I../
-AOC_LIB=libaocutil.so
-LINKER_FLAGS=-L$(CUSTOM_LIBS) -laocutil
+LINKER_FLAGS=-L$(CUSTOM_LIBS)
 
 ## Detect the OS if not windows
 ifneq ($(OS),Windows_NT)
@@ -15,7 +14,7 @@ endif
 
 ## Use aggressive optimizations by default.
 ## Example for debugging do: `DEBUG=true make dayX`
-OPT_FLAGS=-Wall -Werror -pedantic $(STD) -O3
+OPT_FLAGS=-Wall -Werror -pedantic $(STD) -O2
 ifeq ($(DEBUG), true)
 	OPT_FLAGS=-Wall -Werror -pedantic $(STD) -g -O0
 	ifeq ($(OS), Darwin) # MacOS
@@ -49,13 +48,11 @@ clean:
 	@rm -f *.exe
 	$(MAKE) -C $(CUSTOM_LIBS) clean
 
-$(CUSTOM_LIBS)/$(AOC_LIB):
-	$(MAKE) -C $(CUSTOM_LIBS) $(AOC_LIB)
-
 ## Generic rule to handle cpp file targets.
 ## Example: `make dayX`
-%: %.cpp $(CUSTOM_LIBS)/libaocutil.so
+%: %.cpp
 	@echo "----------------------------------------------"
 	@echo "Compiling and attempting run of '$(@).exe' ..."
 	@echo "----------------------------------------------"
 	$(CXX) $(OPT_FLAGS) $(INCS) -o $(@).exe $(<) $(LINKER_FLAGS) && LD_LIBRARY_PATH=$(CUSTOM_LIBS) DEBUG=$(DEBUG) ./$(@).exe && rm $(@).exe
+
