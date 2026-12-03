@@ -5,7 +5,7 @@ CXX=clang++
 STD=-std=c++23
 CUSTOM_LIBS=../libs
 INCS=-I../
-LINKER_FLAGS=-L$(CUSTOM_LIBS) -laocutil
+LINKER_FLAGS=-L$(CUSTOM_LIBS)
 
 ## Detect the OS if not windows
 ifneq ($(OS),Windows_NT)
@@ -43,4 +43,4 @@ PHONY += %.cpp
 	@echo "----------------------------------------------"
 	@echo "Compiling and attempting run of '$(@).exe' ..."
 	@echo "----------------------------------------------"
-	$(CXX) $(FLAGS) $(<) $(INCS) $(LIBS) -o $(@).exe $(LINKER_FLAGS) && LD_LIBRARY_PATH=$(CUSTOM_LIBS) DEBUG=$(DEBUG) ./$(@).exe && rm $(@).exe
+	$(CXX) $(FLAGS) $(<) $(INCS) $(LIBS) -o $(@).exe $(LINKER_FLAGS) -laucutil && LD_LIBRARY_PATH=$(CUSTOM_LIBS) DEBUG=$(DEBUG) ./$(@).exe && rm $(@).exe

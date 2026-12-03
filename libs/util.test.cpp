@@ -36,12 +36,12 @@ int main() {
   logger3.log("Hello World");
 
 /*
-  aoc::ReadFileStream<char> fs1("input/util.dat");
+  aoc::FileStreamReader<char> fs1("input/util.dat");
   while (!fs1.isEmpty()) {
     std::cout << fs1.get().value() << ' ';
   }
   */
-  aoc::ReadFileStream<std::string> fs2("input/util.dat");
+  aoc::FileStreamReader<std::string> fs2("input/util.dat");
   while (!fs2.isEmpty()) {
     std::optional<std::string> line = fs2.get();
     if (line.has_value()) {

@@ -68,11 +68,11 @@ static inline void reloadStdinStream(const std::string_view filename) {
   std::cin.clear();
   std::rewind(stdin);
   //std::fseek(stdin, 0, SEEK_SET);
-  RUNTIME_ASSERT(nullptr != freopen(filename.data(), "r", stdin));
+  RUNTIME_ASSERT(nullptr != std::freopen(filename.data(), "r", stdin));
 }
 
 static inline void closeStdinStream() {
-  RUNTIME_ASSERT(0 == fclose(stdin));
+  RUNTIME_ASSERT(0 == std::fclose(stdin));
 }
 
 namespace aoc {
@@ -84,12 +84,12 @@ namespace aoc {
 
   template <typename T>
   requires std::is_same_v<T, char> || std::is_same_v<T, std::string>
-  class ReadFileStream {
+  class FileStreamReader {
   private:
     std::ifstream ifs;
 
   public:
-    explicit ReadFileStream(const std::string_view path) : ifs(path.data()) {}
+    explicit FileStreamReader(const std::string_view path) : ifs(path.data()) {}
 
     std::optional<T> get() {
       if (isEmpty()) {
@@ -111,6 +111,11 @@ namespace aoc {
 
     bool isEmpty() const {
       return ifs.eof();
+    }
+
+    void reset() {
+      ifs.clear();
+      ifs.seekg(0, std::ios::beg);
     }
   };
 
